@@ -42,15 +42,19 @@ async function compress(file, { quality, maxDim }) {
     width = Math.max(1, Math.round(width * k));
     height = Math.max(1, Math.round(height * k));
   }
-  const canvas = new OffscreenCanvas(width, height);
-  const ctx = canvas.getContext('2d');
-  // JPG 不支持透明，透明区域铺白底
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, width, height);
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(bmp, 0, 0, width, height);
-  bmp.close();
-  const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality });
+  let blob;
+  try {
+    const canvas = new OffscreenCanvas(width, height);
+    const ctx = canvas.getContext('2d');
+    // JPG 不支持透明，透明区域铺白底
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, width, height);
+    blob = await canvas.convertToBlob({ type: 'image/jpeg', quality });
+  } finally {
+    bmp.close(); // 无论成功与否都释放解码后的位图内存
+  }
   return { blob, resized: width !== srcW || height !== srcH, width, height, srcW, srcH };
 }
 

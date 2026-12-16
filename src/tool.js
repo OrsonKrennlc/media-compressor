@@ -171,6 +171,11 @@ export function createTool(cfg) {
         cfg
           .thumbnail(file)
           .then((url) => {
+            if (!items.includes(item)) {
+              // 缩略图生成期间条目已被移除：立即释放，避免泄漏
+              URL.revokeObjectURL(url);
+              return;
+            }
             item.thumb = url;
             updateRow(item);
           })
@@ -361,6 +366,11 @@ export function createTool(cfg) {
           item.progress = p;
           updateRow(item);
         });
+        if (!items.includes(item)) {
+          // 处理期间条目已被用户移除：丢弃结果，不再创建任何 URL
+          item.cancel = null;
+          continue;
+        }
         item.blob = res.blob;
         item.outName = res.outName;
         item.note = res.note || '';

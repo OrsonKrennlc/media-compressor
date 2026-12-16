@@ -52,7 +52,7 @@ body {
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); }
 
-main { padding-top: 20px; padding-bottom: 60px; }
+main.wrap { padding-top: 24px; padding-bottom: 60px; }
 [hidden] { display: none !important; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
