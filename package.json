@@ -1,0 +1,20 @@
+{
+  "name": "media-compressor",
+  "version": "1.0.0",
+  "description": "本地多媒体压缩工具箱：视频压缩 + 图片压缩（HEIC/HEIF/JPG/PNG/WebP → JPG）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "type": "module",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "heic-to": "^1.6.7",
+    "mediabunny": "^1.66.8"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "private": true
+}

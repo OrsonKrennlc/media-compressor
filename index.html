@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>多媒体压缩工具箱</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6df6'/%3E%3Cpath d='M9 12l7 4-7 4zM18 11h5v2h-5zm0 4h5v2h-5zm0 4h5v2h-5z' fill='%23fff'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>多媒体压缩工具箱</h1>
+      <p class="sub">全部在浏览器本地完成，文件不会上传到任何服务器。</p>
+      <nav class="tabs" role="tablist">
+        <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="true">压缩图片</button>
+        <button role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">压缩视频</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="panel-image" role="tabpanel" aria-labelledby="tab-image"></section>
+    <section id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden></section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
